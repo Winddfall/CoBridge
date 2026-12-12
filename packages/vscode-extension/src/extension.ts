@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import { startServer, stopServer } from './services/syncServer';
 import { clearContext, openContextFile, selectAgent } from './services/contextService';
-import { showMenuCommand } from './commands/menuCommand';
+import { showMenuCommand, selectAgentCommand } from './commands/menuCommand';
 
 let outputChannel: vscode.OutputChannel;
 let statusBarItem: vscode.StatusBarItem;
@@ -71,8 +71,12 @@ function registerCommands(context: vscode.ExtensionContext) {
         clearContext(outputChannel);
     });
 
+    const selectCmd = vscode.commands.registerCommand('cobridge.selectAgent', () => {
+        selectAgentCommand(outputChannel, updateStatusBarItem);
+    });
+
     // 登记待回收资源
-    context.subscriptions.push(menuCmd, startCmd, stopCmd, openCmd, clearCmd);
+    context.subscriptions.push(menuCmd, startCmd, stopCmd, openCmd, clearCmd, selectCmd);
 }
 
 /**
